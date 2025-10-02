@@ -1,0 +1,927 @@
+<!doctype html>
+
+<html lang="fr">
+
+<head>
+
+  <meta charset="utf-8" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  <title>The Mother Christmas Night Tour 2025 — Billets</title>
+
+  <!-- Fonts -->
+
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;500;700;900&display=swap" rel="stylesheet">
+
+  <style>
+
+    :root{
+
+      --bg-top:#001f4d;
+
+      --bg-bottom:#002d6b;
+
+      --gold:#ffd86a;
+
+      --pink:#ff4fb0;
+
+      --cyan:#7af3e6;
+
+      --glass: rgba(255,255,255,0.04);
+
+      --card-radius:14px;
+
+      --shadow: 0 30px 70px rgba(0,0,0,0.6);
+
+    }
+
+    *{box-sizing:border-box}
+
+    html,body{height:100%;margin:0;font-family:Montserrat,system-ui,Arial;}
+
+    body{
+
+      background:
+
+        radial-gradient(1000px 400px at 10% 10%, rgba(122,243,230,0.03), transparent 8%),
+
+        linear-gradient(180deg,var(--bg-top),var(--bg-bottom));
+
+      color:#fff;
+
+      -webkit-font-smoothing:antialiased;
+
+      -moz-osx-font-smoothing:grayscale;
+
+      padding-bottom:60px;
+
+    }
+
+    /* header */
+
+    header{padding:28px 18px 8px;text-align:center;position:relative}
+
+    .brand{display:inline-flex;align-items:center;gap:16px}
+
+    .logo{
+
+      width:72px;height:72px;border-radius:18px;
+
+      background:linear-gradient(135deg,var(--gold),#ffbd4d);
+
+      color:#111;font-weight:900;font-size:30px;
+
+      display:flex;align-items:center;justify-content:center;font-family:"Great Vibes",cursive;
+
+      box-shadow:0 8px 30px rgba(255,185,60,0.14);
+
+    }
+
+    h1{margin:0;font-family:"Great Vibes",cursive;font-size:44px;color:var(--gold);text-shadow:0 8px 30px rgba(0,0,0,0.6)}
+
+    p.lead{margin:8px 0 18px;color:rgba(255,255,255,0.9)}
+
+    /* Countdown */
+
+    .countdownWrap{max-width:1100px;margin:8px auto 22px;padding:16px 12px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+
+    .countCard{min-width:120px;padding:14px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.05);text-align:center;box-shadow:0 12px 40px rgba(0,0,0,0.35)}
+
+    .countVal{font-size:26px;font-weight:800;color:var(--cyan)}
+
+    .countLabel{font-size:12px;color:rgba(255,255,255,0.9);margin-top:6px}
+
+    .sellCard{min-width:220px;padding:12px;border-radius:12px;background:linear-gradient(90deg,rgba(255,216,106,0.06),rgba(255,79,176,0.02));border:1px solid rgba(255,255,255,0.04)}
+
+    .mainBtn{display:none;padding:12px 18px;border-radius:12px;border:none;background:linear-gradient(90deg,var(--pink),#ff8bd0);color:#111;font-weight:800;cursor:pointer}
+
+    /* grid of square cards */
+
+    main{max-width:1200px;margin:18px auto;padding:0 18px}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+
+    .card{
+
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+
+      border-radius:12px;
+
+      padding:0;
+
+      overflow:hidden;
+
+      border:1px solid rgba(255,255,255,0.04);
+
+      aspect-ratio:1/1; /* carré */
+
+      display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--shadow);
+
+    }
+
+    .cardTop{padding:18px}
+
+    .city{font-weight:900;font-size:18px;color:var(--gold)}
+
+    .venue{font-size:13px;color:rgba(255,255,255,0.95);margin-top:6px}
+
+    .datetime{font-size:13px;color:rgba(255,255,255,0.8);margin-top:8px}
+
+    .cardMid{padding:0 18px 18px}
+
+    .perks{font-size:12px;color:rgba(255,255,255,0.85);margin-top:8px;line-height:1.25}
+
+    .priceRow{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+
+    .price{font-weight:900;color:var(--pink);font-size:20px}
+
+    .actions{display:flex;gap:10px;margin-top:12px}
+
+    .btn{flex:1;padding:10px;border-radius:10px;border:none;cursor:pointer;font-weight:700}
+
+    .btn.primary{background:linear-gradient(90deg,var(--pink),#ff8bd0);color:#111}
+
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:#fff}
+
+    .btn.disabled{background:rgba(255,255,255,0.03);color:rgba(255,255,255,0.5);cursor:not-allowed}
+
+    /* info panel (big themed) */
+
+    .infoPanel{
+
+      position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(0,0,0,0.6),rgba(0,0,0,0.85));z-index:2200;padding:20px;
+
+    }
+
+    .infoCard{
+
+      width:100%;max-width:900px;border-radius:16px;background:linear-gradient(180deg,#002b5c,#011b2b);padding:22px;border:1px solid rgba(255,255,255,0.06);box-shadow:0 40px 120px rgba(0,0,0,0.8);
+
+      color:#fff;display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start;
+
+    }
+
+    .infoLeft h2{margin:0;color:var(--gold);font-family:"Great Vibes",cursive;font-size:34px}
+
+    .infoSub{color:rgba(255,255,255,0.9);margin-top:6px}
+
+    .infoList{margin-top:12px;font-size:14px;line-height:1.45}
+
+    .infoList li{margin-bottom:8px}
+
+    .mapFrame{background:#021827;border-radius:12px;padding:12px;height:100%;display:flex;flex-direction:column;gap:10px;align-items:stretch}
+
+    .mapFrame iframe{width:100%;height:220px;border:0;border-radius:8px}
+
+    .mapMeta{font-size:13px;color:rgba(255,255,255,0.9)}
+
+    .closeInfo{position:absolute;right:22px;top:18px;background:var(--pink);border:none;color:#111;padding:8px 12px;border-radius:10px;font-weight:800;cursor:pointer}
+
+    /* modal buy (small) */
+
+    .modalBuy{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(0,0,0,0.6),rgba(0,0,0,0.85));z-index:2300;padding:20px}
+
+    .buyCard{width:100%;max-width:520px;border-radius:14px;background:linear-gradient(180deg,#002b5c,#012841);padding:20px;border:1px solid rgba(255,255,255,0.06)}
+
+    .buyRow{display:flex;gap:10px;margin-top:10px}
+
+    .input{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.02);color:#fff}
+
+    .payBtn{margin-top:12px;padding:12px;border-radius:10px;border:none;background:linear-gradient(90deg,var(--pink),#ff8bd0);color:#111;font-weight:800;cursor:pointer;width:100%}
+
+    /* success toast */
+
+    .toast{position:fixed;right:20px;bottom:20px;background:linear-gradient(90deg,var(--cyan),#7af3e6);color:#012;padding:12px 16px;border-radius:10px;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,0.45);display:none;z-index:2400}
+
+    /* responsive */
+
+    @media (max-width:940px){
+
+      .infoCard{grid-template-columns:1fr}
+
+    }
+
+    @media (max-width:520px){
+
+      h1{font-size:32px}
+
+      .grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<header>
+
+  <div class="brand">
+
+    <div class="logo">MJ</div>
+
+    <div>
+
+      <h1>The Mother Christmas Night Tour</h1>
+
+      <p class="lead">Izraella Jolie — Holiday Spectacle 2025 • Vente débloquée à minuit le 3 octobre</p>
+
+    </div>
+
+  </div>
+
+  <div class="countdownWrap" aria-live="polite">
+
+    <div class="countCard"><div class="countVal" id="days">--</div><div class="countLabel">Jours</div></div>
+
+    <div class="countCard"><div class="countVal" id="hours">--</div><div class="countLabel">Heures</div></div>
+
+    <div class="countCard"><div class="countVal" id="minutes">--</div><div class="countLabel">Minutes</div></div>
+
+    <div class="countCard"><div class="countVal" id="seconds">--</div><div class="countLabel">Secondes</div></div>
+
+    <div class="sellCard">
+
+      <div style="font-size:13px">Vente : <strong id="sellState">fermée</strong></div>
+
+      <button id="mainBuy" class="mainBtn" onclick="scrollToGrid()">Aller aux billets</button>
+
+    </div>
+
+  </div>
+
+</header>
+
+<main>
+
+  <section>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px">
+
+      <div style="font-weight:700;color:var(--gold)">Billets disponibles — Sélectionne ta date</div>
+
+      <div style="font-size:13px;color:rgba(255,255,255,0.8)">Catégories: Christmas Elves / Toy Maker / Santa Claus / Rodolphe / Mother Christmas</div>
+
+    </div>
+
+    <div class="grid" id="cardsGrid" aria-live="polite"></div>
+
+  </section>
+
+</main>
+
+<!-- SUPER info panel -->
+
+<div class="infoPanel" id="infoPanel" role="dialog" aria-modal="true" aria-hidden="true">
+
+  <div class="infoCard" id="infoCard">
+
+    <div class="infoLeft">
+
+      <h2 id="infoTitle">Ville — Lieu</h2>
+
+      <div id="infoWhen" class="infoSub">Date — Heure</div>
+
+      <div class="infoList" id="infoList">
+
+        <!-- détails dynamiques -->
+
+      </div>
+
+      <div style="margin-top:14px;font-size:14px">
+
+        <strong>Tickets & VIP :</strong>
+
+        <ul style="margin-top:8px">
+
+          <li><strong>Christmas Elves</strong> — Early entry, standing area close to stage. ($)</li>
+
+          <li><strong>Toy Maker</strong> — VIP: accès salon, meet & greet possible, cadeau exclusif.</li>
+
+          <li><strong>Santa Claus</strong> — Superstar seating, good view, signed poster.</li>
+
+          <li><strong>Rodolphe</strong> — Hot section, premium standing/priority bar.</li>
+
+          <li><strong>Mother Christmas</strong> — Ultra VIP: soundcheck access, backstage photo, dinner & meet, very limited.</li>
+
+        </ul>
+
+      </div>
+
+    </div>
+
+    <aside class="mapFrame">
+
+      <div style="display:flex;justify-content:space-between;align-items:center">
+
+        <div style="font-weight:800;color:var(--gold)" id="mapVenue">Lieu</div>
+
+        <div style="font-size:13px;color:rgba(255,255,255,0.85)" id="mapCity">Ville</div>
+
+      </div>
+
+      <iframe id="gmap" src="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+      <div style="display:flex;gap:8px;align-items:center;margin-top:8px">
+
+        <a id="openMaps" href="#" target="_blank" style="flex:1;background:linear-gradient(90deg,var(--pink),#ff8bd0);color:#111;padding:10px;border-radius:10px;text-decoration:none;text-align:center;font-weight:800">Ouvrir Google Maps</a>
+
+      </div>
+
+      <div style="margin-top:10px;font-size:13px;color:rgba(255,255,255,0.8)">
+
+        <div><strong>Adresse:</strong> <span id="mapAddress"></span></div>
+
+        <div style="margin-top:6px"><strong>Arrivée conseillée:</strong> <span id="mapArrival">2h avant pour VIP / 1h30 pour Regular</span></div>
+
+      </div>
+
+    </aside>
+
+    <button class="closeInfo" onclick="closeInfo()">Fermer ✕</button>
+
+  </div>
+
+</div>
+
+<!-- BUY modal -->
+
+<div class="modalBuy" id="modalBuy" aria-hidden="true">
+
+  <div class="buyCard" role="dialog" aria-modal="true">
+
+    <h3 id="buyTitle">Acheter — Ville</h3>
+
+    <div id="buySubtitle" style="color:rgba(255,255,255,0.9);margin-top:6px;font-size:14px"></div>
+
+    <form id="buyForm" onsubmit="return confirmBuy(event)">
+
+      <input id="buyerName" class="input" placeholder="Nom complet" required>
+
+      <input id="buyerEmail" class="input" placeholder="Email" type="email" required>
+
+      <div class="buyRow">
+
+        <select id="buyQty" class="input">
+
+          <option value="1">1 ticket</option>
+
+          <option value="2">2 tickets</option>
+
+          <option value="3">3 tickets</option>
+
+          <option value="4">4 tickets</option>
+
+          <option value="5">5 tickets</option>
+
+          <option value="6">6 tickets</option>
+
+        </select>
+
+        <select id="buyCategory" class="input">
+
+          <option value="elves">Christmas Elves — $100</option>
+
+          <option value="toy">Toy Maker (VIP) — $250</option>
+
+          <option value="santa">Santa Claus (SUPERSTAR) — $400</option>
+
+          <option value="rod">Rodolphe (HOT) — $175</option>
+
+          <option value="boss">Mother Christmas (BIG BOSS) — $1200</option>
+
+        </select>
+
+      </div>
+
+      <div style="margin-top:10px;font-size:13px;color:rgba(255,255,255,0.9)">
+
+        <strong>Résumé:</strong>
+
+        <div id="orderSummary" style="margin-top:6px"></div>
+
+      </div>
+
+      <button class="payBtn" type="submit">Payer • Finaliser la commande</button>
+
+      <button type="button" class="payBtn" style="background:transparent;border:1px solid rgba(255,255,255,0.06);color:#fff;margin-top:8px" onclick="closeBuy()">Annuler</button>
+
+    </form>
+
+  </div>
+
+</div>
+
+<div class="toast" id="toast">✔ Réservation confirmée — e-mail envoyé (mock)</div>
+
+<script>
+
+/* ------------------ CONFIG / DATES + VENUES ------------------ */
+
+/* Chaque entrée contient: dateISO, city, venue, address, time (24h), basePrice (USD for default ticket shown) */
+
+const tourDates = [
+
+  {date:'2025-11-01', city:'Brooklyn, NY', venue:'Barclays Center', address:'620 Atlantic Ave, Brooklyn, NY 11217', time:'20:00', base:110},
+
+  {date:'2025-11-03', city:'Brooklyn, NY', venue:'Barclays Center', address:'620 Atlantic Ave, Brooklyn, NY 11217', time:'20:00', base:110},
+
+  {date:'2025-11-05', city:'Boston, MA', venue:'TD Garden', address:'100 Legends Way, Boston, MA 02114', time:'19:30', base:95},
+
+  {date:'2025-11-07', city:'Philadelphia, PA', venue:'Wells Fargo Center', address:'3601 S Broad St, Philadelphia, PA 19148', time:'20:00', base:100},
+
+  {date:'2025-11-09', city:'Brooklyn, NY', venue:'Barclays Center', address:'620 Atlantic Ave, Brooklyn, NY 11217', time:'20:00', base:120},
+
+  {date:'2025-11-11', city:'Chicago, IL', venue:'United Center', address:'1901 W Madison St, Chicago, IL 60612', time:'20:00', base:115},
+
+  {date:'2025-11-13', city:'Detroit, MI', venue:'Little Caesars Arena', address:'2645 Woodward Ave, Detroit, MI 48201', time:'20:00', base:90},
+
+  {date:'2025-11-15', city:'Atlanta, GA', venue:'State Farm Arena', address:'1 State Farm Dr NW, Atlanta, GA 30303', time:'20:00', base:100},
+
+  {date:'2025-11-17', city:'Orlando, FL', venue:'Amway Center', address:'400 W Church St, Orlando, FL 32801', time:'19:30', base:95},
+
+  {date:'2025-11-19', city:'Miami, FL', venue:'Kaseya Center', address:'601 Biscayne Blvd, Miami, FL 33132', time:'20:00', base:105},
+
+  {date:'2025-11-21', city:'Dallas, TX', venue:'American Airlines Center', address:'2500 Victory Ave, Dallas, TX 75219', time:'20:00', base:100},
+
+  {date:'2025-11-23', city:'Houston, TX', venue:'Toyota Center', address:'1510 Polk St, Houston, TX 77002', time:'20:00', base:100},
+
+  {date:'2025-11-25', city:'Denver, CO', venue:'Ball Arena', address:'1000 Chopper Cir, Denver, CO 80204', time:'19:30', base:95},
+
+  {date:'2025-11-27', city:'Phoenix, AZ', venue:'Footprint Center', address:'201 E Jefferson St, Phoenix, AZ 85004', time:'20:00', base:95},
+
+  {date:'2025-11-29', city:'Las Vegas, NV', venue:'T-Mobile Arena', address:'3780 S Las Vegas Blvd, Las Vegas, NV 89158', time:'21:00', base:125},
+
+  {date:'2025-12-01', city:'Los Angeles, CA', venue:'Crypto.com Arena', address:'1111 S Figueroa St, Los Angeles, CA 90015', time:'20:00', base:130},
+
+  {date:'2025-12-03', city:'San Diego, CA', venue:'Pechanga Arena', address:'3500 Sports Arena Blvd, San Diego, CA 92110', time:'20:00', base:110},
+
+  {date:'2025-12-05', city:'San Francisco, CA', venue:'Chase Center', address:'1 Warriors Way, San Francisco, CA 94158', time:'20:00', base:140},
+
+  {date:'2025-12-07', city:'Seattle, WA', venue:'Climate Pledge Arena', address:'334 1st Ave N, Seattle, WA 98109', time:'19:30', base:110},
+
+  {date:'2025-12-09', city:'Portland, OR', venue:'Moda Center', address:'1 N Center Ct St, Portland, OR 97227', time:'19:30', base:95},
+
+  {date:'2025-12-11', city:'Minneapolis, MN', venue:'Target Center', address:'600 S 4th St, Minneapolis, MN 55415', time:'19:30', base:100},
+
+  {date:'2025-12-13', city:'St. Louis, MO', venue:'Enterprise Center', address:'1401 Clark Ave, St. Louis, MO 63103', time:'20:00', base:90},
+
+  {date:'2025-12-15', city:'Nashville, TN', venue:'Bridgestone Arena', address:'501 Broadway, Nashville, TN 37203', time:'20:00', base:105},
+
+  {date:'2025-12-17', city:'Charlotte, NC', venue:'Spectrum Center', address:'333 E Trade St, Charlotte, NC 28202', time:'20:00', base:95},
+
+  {date:'2025-12-19', city:'Pittsburgh, PA', venue:'PPG Paints Arena', address:'1001 5th Ave, Pittsburgh, PA 15219', time:'19:30', base:90},
+
+  {date:'2025-12-21', city:'Baltimore, MD', venue:'CFG Bank Arena', address:'201 W Lombard St, Baltimore, MD 21201', time:'20:00', base:90},
+
+  {date:'2025-12-23', city:'Philadelphia, PA', venue:'Wells Fargo Center', address:'3601 S Broad St, Philadelphia, PA 19148', time:'20:00', base:100},
+
+  {date:'2025-12-25', city:'Brooklyn, NY', venue:'Barclays Center (Finale)', address:'620 Atlantic Ave, Brooklyn, NY 11217', time:'20:30', base:500}
+
+];
+
+/* ------------------ helpers & build UI ------------------ */
+
+const cardsGrid = document.getElementById('cardsGrid');
+
+function formatDateLabel(dISO, time) {
+
+  const d = new Date(dISO + 'T' + (time || '20:00') + ':00');
+
+  return d.toLocaleDateString('fr-FR', {weekday:'short', day:'2-digit', month:'short'}) + ' • ' + (time || '20:00');
+
+}
+
+/* Price map by category (USD) */
+
+const categoryPrices = {
+
+  elves: 100,   // Christmas Elves
+
+  toy: 250,     // Toy Maker - VIP
+
+  santa: 400,   // Santa Claus - SUPERSTAR
+
+  rod: 175,     // Rodolphe - HOT
+
+  boss: 1200    // Mother Christmas - BIG BOSS
+
+};
+
+/* perks generator (lots of details) */
+
+function perksForVenue(t) {
+
+  return [
+
+    "Merch exclusif: hoodie 'Mother Christmas' + poster numéroté",
+
+    "Photo Booth themed (Neon Candy) – impressions instantanées",
+
+    "Bar à cocktails & mocktails de Noël (options sans alcool)",
+
+    "Pop-up merch rare: vinyl 'Opaline - Holiday' édition limitée",
+
+    "Food trucks extérieurs (hot cocoa, pretzels, mince pies)",
+
+    "Early entry pour certaines catégories (voir détails ticket)",
+
+    "Zone accès PMR & accompagnateur gratuit",
+
+    "Bag policy: sacs autorisés < 35x30cm — contrôle sécurité renforcé",
+
+    "Parking & navettes: infos sur la fiche map",
+
+    "Hôtels partenaires: réduction 10% si réservé via lien",
+
+    "Merch meet'n'pick (collecte dédiée pour VIP)",
+
+    "Souvenirs photo backstage pour Mother Christmas & Toy Maker",
+
+    "Stands d'animations: Santa photo, elf games, glitter station"
+
+  ];
+
+}
+
+/* build square cards; open === boolean -> whether reservations are allowed */
+
+function buildCards(open) {
+
+  cardsGrid.innerHTML = '';
+
+  tourDates.forEach((t, idx) => {
+
+    const card = document.createElement('article');
+
+    card.className = 'card';
+
+    const perks = perksForVenue(t).slice(0,4).join(' • '); // teaser on card
+
+    const priceTag = (t.base >= 300) ? `$${t.base}` : `$${t.base}`;
+
+    card.innerHTML = `
+
+      <div class="cardTop">
+
+        <div class="city">${t.city}</div>
+
+        <div class="venue">${t.venue}</div>
+
+        <div class="datetime">${formatDateLabel(t.date, t.time)}</div>
+
+      </div>
+
+      <div class="cardMid">
+
+        <div class="perks">${perks}…</div>
+
+        <div class="priceRow">
+
+          <div class="price">From ${priceTag}</div>
+
+          <div style="font-size:12px;color:rgba(255,255,255,0.8)">Salle: ${t.venue}</div>
+
+        </div>
+
+        <div class="actions">
+
+          ${open ? `<button class="btn primary" onclick="openBuy(${idx})">Réserver</button>
+
+                    <button class="btn ghost" onclick="openInfo(${idx})">Infos</button>`
+
+                 : `<button class="btn disabled" disabled>Vente fermée</button>
+
+                    <button class="btn ghost" onclick="openInfo(${idx})">Infos</button>`}
+
+        </div>
+
+      </div>
+
+    `;
+
+    cardsGrid.appendChild(card);
+
+  });
+
+}
+
+/* initial build: closed */
+
+buildCards(false);
+
+/* ------------------ INFO panel logic ------------------ */
+
+const infoPanel = document.getElementById('infoPanel');
+
+const infoCard = document.getElementById('infoCard');
+
+function openInfo(i) {
+
+  const t = tourDates[i];
+
+  document.getElementById('infoTitle').textContent = `${t.city} — ${t.venue}`;
+
+  document.getElementById('infoWhen').textContent = `${formatDateLabel(t.date, t.time)} (Doors open 90min before)`;
+
+  // list many details
+
+  const list = [
+
+    `<strong>Adresse :</strong> ${t.address}`,
+
+    `<strong>Heure:</strong> ${t.time} — portes: ${computeDoors(t.time)}`,
+
+    `<strong>Merch :</strong> hoodie exclusif "Mother Christmas", vinyle édition limitée, cartes autographes`,
+
+    `<strong>Meet & Greet :</strong> disponible pour Toy Maker & Mother Christmas — places ultra limitées (sur tirage)`,
+
+    `<strong>VIP Lounge :</strong> espace chauffé, open bar premium, snack Noël, accès toilettes privées`,
+
+    `<strong>Expériences :</strong> Soundcheck pass (Mother Christmas), Backstage photo (Santa Claus), Photo Booth themed`,
+
+    `<strong>Accès PMR :</strong> Oui — contacter la billetterie pour assistance`,
+
+    `<strong>Bag policy :</strong> sacs max 35x30cm, contrôles de sécurité, interdiction boissons extérieures.`,
+
+    `<strong>Hôtels partenaires :</strong> réduction si réservé via lien Maps (voir 'Ouvrir Google Maps')`,
+
+    `<strong>Transport :</strong> navettes recommandées depuis gares principales; parking payant sur place.`,
+
+    `<strong>Age policy :</strong> tous publics; mineurs accompagnés recommandés.`,
+
+    `<strong>Consignes COVID/ santé :</strong> mesures standard — contrôles aléatoires, gestes barrières recommandés.`,
+
+    `<strong>Conseil fan :</strong> arrive 2 heures avant si tu as Toy Maker; 3 heures pour Mother Christmas (dîner & soundcheck).`
+
+  ];
+
+  const infoListEl = document.getElementById('infoList');
+
+  infoListEl.innerHTML = '<ul>' + list.map(li => `<li>${li}</li>`).join('') + '</ul>';
+
+  // Map iframe + link
+
+  const q = encodeURIComponent(`${t.venue} ${t.city}`);
+
+  const mapUrl = `https://www.google.com/maps?q=${q}&output=embed`;
+
+  document.getElementById('gmap').src = mapUrl;
+
+  document.getElementById('openMaps').href = `https://www.google.com/maps/search/?api=1&query=${q}`;
+
+  document.getElementById('mapVenue').textContent = t.venue;
+
+  document.getElementById('mapCity').textContent = t.city;
+
+  document.getElementById('mapAddress').textContent = t.address;
+
+  // show panel
+
+  infoPanel.style.display = 'flex';
+
+  infoPanel.setAttribute('aria-hidden','false');
+
+  window.scrollTo({top:0,behavior:'smooth'});
+
+}
+
+function closeInfo() {
+
+  infoPanel.style.display = 'none';
+
+  infoPanel.setAttribute('aria-hidden','true');
+
+  document.getElementById('gmap').src = '';
+
+}
+
+function computeDoors(timeStr){
+
+  // simple heuristic: doors 90 minutes before
+
+  const [h,m]=timeStr.split(':').map(Number);
+
+  let date = new Date(); date.setHours(h); date.setMinutes(m); date.setSeconds(0);
+
+  date.setMinutes(date.getMinutes() - 90);
+
+  const hh = String(date.getHours()).padStart(2,'0'), mm = String(date.getMinutes()).padStart(2,'0');
+
+  return `${hh}:${mm}`;
+
+}
+
+/* ------------------ BUY modal logic ------------------ */
+
+const modalBuy = document.getElementById('modalBuy');
+
+const buyTitle = document.getElementById('buyTitle');
+
+const buySubtitle = document.getElementById('buySubtitle');
+
+let currentBuyIndex = null;
+
+function openBuy(i) {
+
+  const t = tourDates[i];
+
+  currentBuyIndex = i;
+
+  buyTitle.textContent = `Acheter — ${t.city} • ${t.venue}`;
+
+  buySubtitle.textContent = `${formatDateLabel(t.date,t.time)} • Prix à partir de $${t.base}`;
+
+  // reset form
+
+  document.getElementById('buyerName').value = '';
+
+  document.getElementById('buyerEmail').value = '';
+
+  document.getElementById('buyQty').value = '1';
+
+  document.getElementById('buyCategory').value = 'elves';
+
+  updateSummary();
+
+  modalBuy.style.display = 'flex';
+
+  modalBuy.setAttribute('aria-hidden','false');
+
+  window.scrollTo({top:0,behavior:'smooth'});
+
+}
+
+function closeBuy(){
+
+  modalBuy.style.display = 'none';
+
+  modalBuy.setAttribute('aria-hidden','true');
+
+}
+
+/* update order summary when qty/category changes */
+
+document.getElementById('buyQty').addEventListener('change', updateSummary);
+
+document.getElementById('buyCategory').addEventListener('change', updateSummary);
+
+function updateSummary(){
+
+  const qty = Number(document.getElementById('buyQty').value);
+
+  const cat = document.getElementById('buyCategory').value;
+
+  const unit = categoryPrices[cat];
+
+  const total = qty * unit;
+
+  const catLabel = cat === 'elves' ? 'Christmas Elves' :
+
+                   cat === 'toy' ? 'Toy Maker (VIP)' :
+
+                   cat === 'santa' ? 'Santa Claus (SUPERSTAR)' :
+
+                   cat === 'rod' ? 'Rodolphe (HOT)' : 'Mother Christmas (BIG BOSS)';
+
+  document.getElementById('orderSummary').textContent = `${qty} × ${catLabel} • ${unit}$ / unité → Total = ${total}$`;
+
+}
+
+/* confirm buy (mock payment) */
+
+function confirmBuy(e){
+
+  e.preventDefault();
+
+  const name = document.getElementById('buyerName').value.trim();
+
+  const email = document.getElementById('buyerEmail').value.trim();
+
+  const qty = Number(document.getElementById('buyQty').value);
+
+  const cat = document.getElementById('buyCategory').value;
+
+  const unit = categoryPrices[cat];
+
+  const total = qty * unit;
+
+  // Simple validation
+
+  if(!name || !email){ alert('Remplis ton nom et email.'); return false; }
+
+  // Mock processing
+
+  closeBuy();
+
+  showToast(`✔ Commande: ${qty} × ${cat.toUpperCase()} • Total ${total}$ — confirmation envoyée à ${email} (mock)`);
+
+  // Here you would call your backend/payment provider...
+
+  return false;
+
+}
+
+/* toast */
+
+function showToast(txt){
+
+  const t = document.getElementById('toast');
+
+  t.textContent = txt;
+
+  t.style.display = 'block';
+
+  setTimeout(()=>{ t.style.display='none'; }, 5000);
+
+}
+
+/* ------------------ COUNTDOWN logic (unlock) ------------------ */
+
+const targetDate = new Date('2025-10-03T00:00:00'); // local
+
+const daysEl = document.getElementById('days');
+
+const hoursEl = document.getElementById('hours');
+
+const minutesEl = document.getElementById('minutes');
+
+const secondsEl = document.getElementById('seconds');
+
+const mainBuy = document.getElementById('mainBuy');
+
+const sellState = document.getElementById('sellState');
+
+function updateCountdown(){
+
+  const now = new Date();
+
+  let diff = targetDate - now;
+
+  if(diff <= 0){
+
+    daysEl.textContent='0'; hoursEl.textContent='00'; minutesEl.textContent='00'; secondsEl.textContent='00';
+
+    sellState.textContent='ouverte';
+
+    mainBuy.style.display = 'inline-block';
+
+    buildCards(true); // unlock all reservation buttons
+
+    return;
+
+  }
+
+  const d = Math.floor(diff/(1000*60*60*24)); diff -= d*(1000*60*60*24);
+
+  const h = Math.floor(diff/(1000*60*60)); diff -= h*(1000*60*60);
+
+  const m = Math.floor(diff/(1000*60)); diff -= m*(1000*60);
+
+  const s = Math.floor(diff/1000);
+
+  daysEl.textContent = d;
+
+  hoursEl.textContent = String(h).padStart(2,'0');
+
+  minutesEl.textContent = String(m).padStart(2,'0');
+
+  secondsEl.textContent = String(s).padStart(2,'0');
+
+  sellState.textContent='fermée';
+
+}
+
+updateCountdown();
+
+setInterval(updateCountdown,1000);
+
+/* scroll to grid */
+
+function scrollToGrid(){ document.getElementById('cardsGrid').scrollIntoView({behavior:'smooth'}); }
+
+/* accessibility: close info with ESC */
+
+document.addEventListener('keydown',(e)=>{
+
+  if(e.key==='Escape'){ closeInfo(); closeBuy(); }
+
+});
+
+/* click outside to close modals */
+
+document.getElementById('infoPanel').addEventListener('click',(ev)=>{ if(ev.target===document.getElementById('infoPanel')) closeInfo(); });
+
+document.getElementById('modalBuy').addEventListener('click',(ev)=>{ if(ev.target===document.getElementById('modalBuy')) closeBuy(); });
+
+/* init: summary update */
+
+updateSummary();
+
+</script>
+
+</body>
+
+</html>
